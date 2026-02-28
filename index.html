@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balloons — Şekilleri Patlat, Rekor Kır!</title>
+  <meta name="description" content="Balloons: Çocuklar için hızlı, eğlenceli refleks oyunu. Görevleri tamamla, seviyeleri geç, balonları patlat!" />
+  <meta name="theme-color" content="#071225" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#071225;
+      --bg2:#0b1a34;
+      --card: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.14);
+      --text: #eef5ff;
+      --muted:#b9c7de;
+
+      --blue:#4aa6ff;
+      --green:#42e2b8;
+      --yellow:#ffd33d;
+      --red:#ff4f6d;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 620px at 20% 0%, rgba(74,166,255,.18), transparent 60%),
+        radial-gradient(1100px 620px at 80% 10%, rgba(66,226,184,.14), transparent 60%),
+        radial-gradient(900px 620px at 50% 110%, rgba(255,79,109,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      font-family: "Nunito", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:24px}
+    .row{display:flex; gap:14px; flex-wrap:wrap}
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:8px 0 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-family:"Fredoka", system-ui;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:16px;
+      background: linear-gradient(135deg, rgba(74,166,255,1), rgba(66,226,184,1));
+      box-shadow: 0 18px 40px rgba(74,166,255,.18);
+      border:1px solid rgba(255,255,255,.22);
+      position:relative; overflow:hidden;
+    }
+    .logo:before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.45), transparent 45%);
+      transform: rotate(22deg);
+    }
+    .brandTitle{
+      display:flex; flex-direction:column; line-height:1.05;
+    }
+    .brandTitle b{font-size:18px; letter-spacing:.2px}
+    .brandTitle span{font-size:13px; color:var(--muted); font-family:"Nunito", system-ui}
+
+    nav{display:flex; gap:10px; flex-wrap:wrap}
+    nav a{
+      padding:10px 12px;
+      border-radius:14px;
+      color:var(--muted);
+      font-weight:800;
+      border:1px solid transparent;
+    }
+    nav a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.10);
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:16px;
+      font-family:"Fredoka", system-ui;
+      font-weight:700;
+      letter-spacing:.2px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22)}
+    .btn.primary{
+      border:0;
+      background: linear-gradient(135deg, rgba(74,166,255,1), rgba(124,92,255,1));
+      box-shadow: 0 18px 50px rgba(74,166,255,.16);
+    }
+    .btn.green{
+      border:0;
+      background: linear-gradient(135deg, rgba(66,226,184,1), rgba(74,166,255,1));
+      box-shadow: 0 18px 50px rgba(66,226,184,.10);
+    }
+    .btn.small{
+      padding:9px 10px;
+      border-radius:14px;
+      font-family:"Nunito", system-ui;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:18px;
+      align-items:stretch;
+      margin-top:6px;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr}
+    }
+
+    .heroLeft{padding:22px}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:900;
+      color:#dff7ff;
+      background: rgba(74,166,255,.12);
+      border:1px solid rgba(74,166,255,.25);
+      font-size:13px;
+    }
+    h1{
+      font-family:"Fredoka", system-ui;
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height:1.05;
+      letter-spacing:-.4px;
+    }
+    .sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:16px;
+      max-width: 62ch;
+      font-weight:700;
+    }
+
+    .stats{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin:16px 0 14px;
+    }
+    .chip{
+      padding:10px 12px;
+      border-radius:16px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--muted);
+      font-weight:900;
+      font-size:13px;
+    }
+    .chip b{color:var(--text)}
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+
+    .heroRight{
+      padding:18px;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(560px 300px at 30% 18%, rgba(255,211,61,.18), transparent 60%),
+        radial-gradient(520px 320px at 70% 35%, rgba(255,79,109,.16), transparent 60%),
+        radial-gradient(520px 320px at 50% 80%, rgba(66,226,184,.12), transparent 60%),
+        var(--card);
+    }
+    .phone{
+      width: min(410px, 100%);
+      aspect-ratio: 9 / 19.5;
+      border-radius: 30px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 26px 90px rgba(0,0,0,.55);
+      overflow:hidden;
+      position:relative;
+    }
+    .phoneTop{
+      height:44px;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 12px;
+      color: rgba(238,245,255,.85);
+      font-family:"Fredoka", system-ui;
+      font-weight:700;
+      font-size:13px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), transparent);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .dot{width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.30)}
+    .screen{
+      position:absolute; inset:44px 0 0 0;
+      background:#000;
+    }
+    .screen img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .thumbBar{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding-bottom:4px;
+      width:min(460px,100%);
+      scroll-snap-type:x mandatory;
+    }
+    .thumb{
+      width:94px; height:170px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.16);
+      overflow:hidden;
+      flex:0 0 auto;
+      cursor:pointer;
+      scroll-snap-align:start;
+      background: rgba(255,255,255,.04);
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .thumb:hover{transform: translateY(-2px); border-color: rgba(255,255,255,.26)}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+
+    section{margin-top:18px}
+    .sectionTitle{
+      font-family:"Fredoka", system-ui;
+      font-size:22px;
+      margin:0 0 10px;
+      letter-spacing:-.2px;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 980px){ .grid3{grid-template-columns:1fr} }
+    .mini{padding:16px}
+    .mini h3{
+      margin:0;
+      font-family:"Fredoka", system-ui;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .mini p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .how{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){ .how{grid-template-columns:1fr} }
+    ol{margin:10px 0 0 20px; color:var(--muted); font-weight:700}
+    li{margin:8px 0}
+
+    /* Mascot */
+    .mascot{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){ .mascot{grid-template-columns:1fr} }
+    .mascotImg{
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.16);
+      overflow:hidden;
+      background: rgba(255,255,255,.04);
+      height: 360px;
+    }
+    .mascotImg img{width:100%;height:100%;object-fit:cover; display:block}
+
+    /* Gallery */
+    .gallery{
+      display:flex; gap:12px; overflow:auto;
+      padding-bottom:6px;
+      scroll-snap-type:x mandatory;
+    }
+    .shot{
+      width:240px; height:460px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.16);
+      overflow:hidden;
+      flex:0 0 auto;
+      scroll-snap-align:start;
+      cursor:zoom-in;
+      background: rgba(255,255,255,.04);
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .shot:hover{transform: translateY(-2px); border-color: rgba(255,255,255,.26)}
+    .shot img{width:100%;height:100%;object-fit:cover; display:block}
+
+    details{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      border-radius:16px;
+      padding:12px 14px;
+      margin:10px 0;
+    }
+    summary{
+      cursor:pointer;
+      font-family:"Fredoka", system-ui;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    details p{margin:10px 0 0; color:var(--muted); font-weight:700}
+
+    footer{
+      margin-top:18px;
+      padding:16px 0 26px;
+      border-top:1px solid rgba(255,255,255,.12);
+      color:var(--muted);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      font-weight:700;
+    }
+
+    .lb{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.78);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:999;
+    }
+    .lb img{
+      max-width:min(520px, 96vw);
+      max-height:92vh;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 30px 110px rgba(0,0,0,.70);
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:16px;
+      transform:translateX(-50%);
+      display:none;
+      padding:12px 14px;
+      border-radius:16px;
+      background: rgba(10,18,34,.92);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      font-family:"Fredoka", system-ui;
+      font-weight:700;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brandTitle">
+          <b>Balloons</b>
+          <span data-i18n="brand_sub">Çocuklar için hızlı refleks oyunu</span>
+        </div>
+      </div>
+
+      <nav aria-label="Menü">
+        <a href="#features" data-i18n="nav_features">Özellikler</a>
+        <a href="#screens" data-i18n="nav_screens">Ekran Görüntüleri</a>
+        <a href="#how" data-i18n="nav_how">Nasıl Oynanır</a>
+        <a href="#faq" data-i18n="nav_faq">SSS</a>
+      </nav>
+
+      <div class="row">
+        <button class="btn small" id="langBtn" onclick="toggleLang()">TR / EN</button>
+        <a class="btn" href="#download" data-i18n="btn_download">İndir</a>
+        <a class="btn primary" href="#download" data-i18n="btn_play">Hemen Oyna</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="card heroLeft">
+        <div class="pill" data-i18n="pill">🎈 Seviye • ⭐ Görev • ❤️ Can • ⏱️ Süre</div>
+
+        <h1 data-i18n="h1">Şekli seç, doğru balonu patlat, level atla!</h1>
+        <p class="sub" data-i18n="hero_sub">
+          Ekranın üstünde görev yazıyor: <b>“Daire balonları patlat!”</b> / <b>“Pop green squares!”</b> gibi.
+          Doğru şekli hızlıca patlat, yanlış yaparsan can gider. Süre bitmeden en yüksek skoru yap!
+        </p>
+
+        <div class="stats">
+          <div class="chip" data-i18n="chip1">👶 <b>Çocuk Dostu</b> — basit kontrol</div>
+          <div class="chip" data-i18n="chip2">⚡ <b>Hızlı</b> — refleks oyunu</div>
+          <div class="chip" data-i18n="chip3">🏆 <b>Skor</b> — rekor kır</div>
+          <div class="chip" data-i18n="chip4">🌦️ <b>Efektler</b> — yağmur / kar</div>
+        </div>
+
+        <div class="ctaRow" id="download">
+          <button class="btn green" onclick="goStore('ios')" data-i18n="cta_ios"> App Store</button>
+          <button class="btn primary" onclick="goStore('android')" data-i18n="cta_android">▶ Google Play</button>
+          <a class="btn" href="#screens" data-i18n="cta_screens">Ekran görüntülerine bak</a>
+        </div>
+
+        <p class="sub" style="margin-top:12px" data-i18n="hero_note">
+          Store linklerin hazır değilse sorun değil — sayfa hazır. Linkleri yayınlayınca 5 saniyede değiştirirsin.
+        </p>
+      </div>
+
+      <div class="card heroRight">
+        <div class="phone" aria-label="Oyun ekranı">
+          <div class="phoneTop">
+            <span data-i18n="preview">Gameplay Preview</span>
+            <span style="display:flex;gap:6px;align-items:center;">
+              <span class="dot"></span><span class="dot" style="opacity:.75"></span><span class="dot" style="opacity:.55"></span>
+            </span>
+          </div>
+          <div class="screen">
+            <img id="heroShot" src="ss2.jpg" alt="Balloons screenshot">
+          </div>
+        </div>
+
+        <div class="thumbBar" aria-label="Seçili screenshotlar">
+          <div class="thumb" onclick="setHero('ss1.jpg')"><img src="ss1.jpg" alt="Screenshot 1"></div>
+          <div class="thumb" onclick="setHero('ss2.jpg')"><img src="ss2.jpg" alt="Screenshot 2"></div>
+          <div class="thumb" onclick="setHero('ss3.jpg')"><img src="ss3.jpg" alt="Screenshot 3"></div>
+          <div class="thumb" onclick="setHero('ss4.jpg')"><img src="ss4.jpg" alt="Screenshot 4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MASCOT -->
+    <section id="mascot">
+      <h2 class="sectionTitle" data-i18n="mascot_title">Maskot: Kirpi ile daha eğlenceli!</h2>
+      <div class="mascot">
+        <div class="card mini">
+          <h3 data-i18n="mascot_h3">🦔 Seviye geçince “Harikasın!”</h3>
+          <p data-i18n="mascot_p">
+            Çocuklar için motive edici geri bildirim: seviye atladıkça tatlı bir kutlama ekranı.
+            Bu sayede oyun daha pozitif ve devam ettirici oluyor.
+          </p>
+          <div class="row" style="margin-top:12px;">
+            <button class="btn" onclick="openLb('ss1.jpg')" data-i18n="mascot_btn1">Kutlama ekranını büyüt</button>
+            <a class="btn" href="#download" data-i18n="mascot_btn2">Hemen indir</a>
+          </div>
+        </div>
+        <div class="mascotImg" onclick="openLb('ss1.jpg')" title="Büyütmek için tıkla">
+          <img src="ss1.jpg" alt="Balloons kirpi kutlama ekranı">
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <h2 class="sectionTitle" data-i18n="features_title">Özellikler</h2>
+      <div class="grid3">
+        <div class="card mini">
+          <h3 data-i18n="f1_t">🎯 Görev bazlı oyun</h3>
+          <p data-i18n="f1_p">Her level’da hedef değişir: daire, kare, üçgen… Doğru olanı patlat!</p>
+        </div>
+        <div class="card mini">
+          <h3 data-i18n="f2_t">❤️ Can sistemi + süre</h3>
+          <p data-i18n="f2_p">Yanlış patlatırsan can gider. Süre dolmadan görevi bitir, level atla.</p>
+        </div>
+        <div class="card mini">
+          <h3 data-i18n="f3_t">🌧️🌨️ Havalı efektler</h3>
+          <p data-i18n="f3_p">Yağmur/kar gibi arka plan efektleri ile oyun daha canlı ve eğlenceli.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS -->
+    <section id="screens">
+      <h2 class="sectionTitle" data-i18n="screens_title">Ekran Görüntüleri</h2>
+      <div class="card mini">
+        <div class="gallery">
+          <div class="shot" onclick="openLb('ss1.jpg')"><img src="ss1.jpg" alt="Balloons screenshot 1"></div>
+          <div class="shot" onclick="openLb('ss2.jpg')"><img src="ss2.jpg" alt="Balloons screenshot 2"></div>
+          <div class="shot" onclick="openLb('ss3.jpg')"><img src="ss3.jpg" alt="Balloons screenshot 3"></div>
+          <div class="shot" onclick="openLb('ss4.jpg')"><img src="ss4.jpg" alt="Balloons screenshot 4"></div>
+        </div>
+        <p style="margin:10px 0 0;color:var(--muted);font-weight:800;" data-i18n="screens_hint">
+          İpucu: Görsele tıkla → büyük açılır.
+        </p>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section id="how">
+      <h2 class="sectionTitle" data-i18n="how_title">Nasıl Oynanır</h2>
+      <div class="how">
+        <div class="card mini">
+          <h3 data-i18n="how_h3">👆 3 adım</h3>
+          <ol>
+            <li data-i18n="how_1">Üstteki görevi oku (örn. “Daire balonları patlat!”).</li>
+            <li data-i18n="how_2">Ekrandaki balonları hızlıca kontrol et.</li>
+            <li data-i18n="how_3">Doğru şekli patlat → skor kazan → level geç.</li>
+          </ol>
+        </div>
+        <div class="card mini">
+          <h3 data-i18n="tip_h3">🏆 En iyi taktik</h3>
+          <p data-i18n="tip_p">
+            Önce <b>doğruluk</b>, sonra <b>hız</b>! Yanlış patlatmak can götürür.
+            Süre azaldıkça doğru seçim daha kritik olur.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="sectionTitle" data-i18n="faq_title">SSS</h2>
+      <details>
+        <summary data-i18n="faq_q1">Kaç yaş için uygun?</summary>
+        <p data-i18n="faq_a1">Genelde 4+ için ideal. Basit hedef/görev mantığı ile çocuklar hızlı öğrenir.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_q2">Offline oynanır mı?</summary>
+        <p data-i18n="faq_a2">Evet — istersen tamamen offline yayınlayabilirsin.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_q3">Store linklerini nereye koyacağım?</summary>
+        <p data-i18n="faq_a3">Aşağıdaki script içindeki <b>APP_STORE_URL</b> ve <b>GOOGLE_PLAY_URL</b> alanlarını değiştirmen yeterli.</p>
+      </details>
+    </section>
+
+    <footer>
+      <div>
+        <div style="font-family:'Fredoka',system-ui;font-weight:700;color:rgba(238,245,255,.92)">Balloons</div>
+        <div style="margin-top:6px">© <span id="year"></span> • <span data-i18n="rights">All rights reserved.</span></div>
+      </div>
+      <div class="row">
+        <a class="btn" href="#" onclick="toast(t('toast_privacy')); return false;" data-i18n="footer_privacy">Privacy Policy</a>
+        <a class="btn" href="#" onclick="toast(t('toast_support')); return false;" data-i18n="footer_support">Support</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lb" id="lb" onclick="closeLb()">
+    <img id="lbImg" alt="Büyük ekran görüntüsü" />
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // === STORE LINKS ===
+    // Hazır olunca buraya gerçek linkleri koy:
+    const APP_STORE_URL = "";      // "https://apps.apple.com/..."
+    const GOOGLE_PLAY_URL = "";    // "https://play.google.com/store/apps/details?id=..."
+
+    const I18N = {
+      tr: {
+        brand_sub: "Çocuklar için hızlı refleks oyunu",
+        nav_features: "Özellikler",
+        nav_screens: "Ekran Görüntüleri",
+        nav_how: "Nasıl Oynanır",
+        nav_faq: "SSS",
+        btn_download: "İndir",
+        btn_play: "Hemen Oyna",
+        pill: "🎈 Seviye • ⭐ Görev • ❤️ Can • ⏱️ Süre",
+        h1: "Şekli seç, doğru balonu patlat, level atla!",
+        hero_sub: "Ekranın üstünde görev yazıyor: “Daire balonları patlat!” / “Pop green squares!” gibi. Doğru şekli hızlıca patlat, yanlış yaparsan can gider. Süre bitmeden en yüksek skoru yap!",
+        chip1: "👶 <b>Çocuk Dostu</b> — basit kontrol",
+        chip2: "⚡ <b>Hızlı</b> — refleks oyunu",
+        chip3: "🏆 <b>Skor</b> — rekor kır",
+        chip4: "🌦️ <b>Efektler</b> — yağmur / kar",
+        cta_ios: " App Store",
+        cta_android: "▶ Google Play",
+        cta_screens: "Ekran görüntülerine bak",
+        hero_note: "Store linklerin hazır değilse sorun değil — sayfa hazır. Linkleri yayınlayınca 5 saniyede değiştirirsin.",
+        preview: "Gameplay Preview",
+
+        mascot_title: "Maskot: Kirpi ile daha eğlenceli!",
+        mascot_h3: "🦔 Seviye geçince “Harikasın!”",
+        mascot_p: "Çocuklar için motive edici geri bildirim: seviye atladıkça tatlı bir kutlama ekranı. Bu sayede oyun daha pozitif ve devam ettirici oluyor.",
+        mascot_btn1: "Kutlama ekranını büyüt",
+        mascot_btn2: "Hemen indir",
+
+        features_title: "Özellikler",
+        f1_t: "🎯 Görev bazlı oyun",
+        f1_p: "Her level’da hedef değişir: daire, kare, üçgen… Doğru olanı patlat!",
+        f2_t: "❤️ Can sistemi + süre",
+        f2_p: "Yanlış patlatırsan can gider. Süre dolmadan görevi bitir, level atla.",
+        f3_t: "🌧️🌨️ Havalı efektler",
+        f3_p: "Yağmur/kar gibi arka plan efektleri ile oyun daha canlı ve eğlenceli.",
+
+        screens_title: "Ekran Görüntüleri",
+        screens_hint: "İpucu: Görsele tıkla → büyük açılır.",
+
+        how_title: "Nasıl Oynanır",
+        how_h3: "👆 3 adım",
+        how_1: "Üstteki görevi oku (örn. “Daire balonları patlat!”).",
+        how_2: "Ekrandaki balonları hızlıca kontrol et.",
+        how_3: "Doğru şekli patlat → skor kazan → level geç.",
+        tip_h3: "🏆 En iyi taktik",
+        tip_p: "Önce <b>doğruluk</b>, sonra <b>hız</b>! Yanlış patlatmak can götürür. Süre azaldıkça doğru seçim daha kritik olur.",
+
+        faq_title: "SSS",
+        faq_q1: "Kaç yaş için uygun?",
+        faq_a1: "Genelde 4+ için ideal. Basit hedef/görev mantığı ile çocuklar hızlı öğrenir.",
+        faq_q2: "Offline oynanır mı?",
+        faq_a2: "Evet — istersen tamamen offline yayınlayabilirsin.",
+        faq_q3: "Store linklerini nereye koyacağım?",
+        faq_a3: "Aşağıdaki script içindeki <b>APP_STORE_URL</b> ve <b>GOOGLE_PLAY_URL</b> alanlarını değiştirmen yeterli.",
+
+        rights: "Tüm hakları saklıdır.",
+        footer_privacy: "Privacy Policy",
+        footer_support: "Support",
+        toast_privacy: "Privacy Policy linkini ekleyebilirsin ✅",
+        toast_support: "Support email/link ekleyebilirsin ✅",
+        toast_ios: "App Store linkini ekleyince burası çalışacak ✅",
+        toast_android: "Google Play linkini ekleyince burası çalışacak ✅"
+      },
+      en: {
+        brand_sub: "Fast reflex game for kids",
+        nav_features: "Features",
+        nav_screens: "Screenshots",
+        nav_how: "How to Play",
+        nav_faq: "FAQ",
+        btn_download: "Download",
+        btn_play: "Play Now",
+        pill: "🎈 Levels • ⭐ Missions • ❤️ Lives • ⏱️ Timer",
+        h1: "Pick the right shape, pop balloons, level up!",
+        hero_sub: "The top shows your mission: “Pop circles!” / “Pop green squares!” and more. Pop the correct shapes quickly—mistakes cost lives. Beat the timer and chase the high score!",
+        chip1: "👶 <b>Kid-friendly</b> — simple controls",
+        chip2: "⚡ <b>Fast</b> — reflex gameplay",
+        chip3: "🏆 <b>Score</b> — beat records",
+        chip4: "🌦️ <b>Effects</b> — rain / snow",
+        cta_ios: " App Store",
+        cta_android: "▶ Google Play",
+        cta_screens: "View screenshots",
+        hero_note: "No store links yet? No problem—this page is ready. Add links when you publish.",
+        preview: "Gameplay Preview",
+
+        mascot_title: "Mascot: More fun with the hedgehog!",
+        mascot_h3: "🦔 “Awesome!” after you level up",
+        mascot_p: "Positive, kid-friendly feedback: a cute celebration screen after each level helps motivation and retention.",
+        mascot_btn1: "Open celebration screen",
+        mascot_btn2: "Download now",
+
+        features_title: "Features",
+        f1_t: "🎯 Mission-based gameplay",
+        f1_p: "Each level changes the target: circles, squares, triangles—pop the correct one!",
+        f2_t: "❤️ Lives + timer",
+        f2_p: "Wrong pops cost lives. Finish the mission before time runs out and level up.",
+        f3_t: "🌧️🌨️ Cool weather effects",
+        f3_p: "Rain/snow effects make the game feel more alive and fun.",
+
+        screens_title: "Screenshots",
+        screens_hint: "Tip: Click any image to view it larger.",
+
+        how_title: "How to Play",
+        how_h3: "👆 3 steps",
+        how_1: "Read the mission at the top (e.g., “Pop circles!”).",
+        how_2: "Scan the balloons quickly.",
+        how_3: "Pop the right shape → gain score → level up.",
+        tip_h3: "🏆 Best tip",
+        tip_p: "Accuracy first, then speed! Wrong pops cost lives. As time gets low, the right choice matters even more.",
+
+        faq_title: "FAQ",
+        faq_q1: "What ages is it for?",
+        faq_a1: "Great for ages 4+. Kids learn fast thanks to simple mission mechanics.",
+        faq_q2: "Can I play offline?",
+        faq_a2: "Yes—publish it fully offline if you want.",
+        faq_q3: "Where do I add store links?",
+        faq_a3: "Update <b>APP_STORE_URL</b> and <b>GOOGLE_PLAY_URL</b> in the script below.",
+
+        rights: "All rights reserved.",
+        footer_privacy: "Privacy Policy",
+        footer_support: "Support",
+        toast_privacy: "Add your Privacy Policy link ✅",
+        toast_support: "Add your support email/link ✅",
+        toast_ios: "Add App Store link to enable this ✅",
+        toast_android: "Add Google Play link to enable this ✅"
+      }
+    };
+
+    let lang = localStorage.getItem("balloons_lang") || "tr";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function t(key){
+      return (I18N[lang] && I18N[lang][key]) ? I18N[lang][key] : key;
+    }
+
+    function applyLang(){
+      document.documentElement.lang = lang;
+      document.getElementById("langBtn").textContent = (lang === "tr") ? "TR / EN" : "EN / TR";
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key = el.getAttribute("data-i18n");
+        el.innerHTML = t(key);
+      });
+      // Title / meta (basic)
+      if(lang === "en"){
+        document.title = "Balloons — Pop Shapes, Beat Your High Score!";
+      } else {
+        document.title = "Balloons — Şekilleri Patlat, Rekor Kır!";
+      }
+    }
+
+    function toggleLang(){
+      lang = (lang === "tr") ? "en" : "tr";
+      localStorage.setItem("balloons_lang", lang);
+      applyLang();
+      toast(lang === "tr" ? "Dil: Türkçe ✅" : "Language: English ✅");
+    }
+
+    function setHero(src){
+      document.getElementById("heroShot").src = src;
+    }
+
+    function openLb(src){
+      const lb = document.getElementById("lb");
+      const img = document.getElementById("lbImg");
+      img.src = src;
+      lb.style.display = "flex";
+    }
+    function closeLb(){
+      document.getElementById("lb").style.display = "none";
+    }
+
+    function toast(msg){
+      const tEl = document.getElementById("toast");
+      tEl.textContent = msg;
+      tEl.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(()=>{ tEl.style.display = "none"; }, 2600);
+    }
+
+    function goStore(platform){
+      if(platform === "ios"){
+        if(APP_STORE_URL) window.open(APP_STORE_URL, "_blank");
+        else toast(t("toast_ios"));
+      } else {
+        if(GOOGLE_PLAY_URL) window.open(GOOGLE_PLAY_URL, "_blank");
+        else toast(t("toast_android"));
+      }
+    }
+
+    // init
+    applyLang();
+  </script>
+</body>
+</html>

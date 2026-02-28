@@ -1,0 +1,12 @@
+{
+  "name": "simple-static-site",
+  "version": "1.0.0",
+  "description": "A simple static HTML site with images",
+  "scripts": {
+    "start": "http-server -c-1 .",
+    "deploy": "echo \"Deploy with GitHub Pages by pushing to the main branch\""
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
